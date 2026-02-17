@@ -1,0 +1,21 @@
+{
+  "name": "@jo-mine/anon-backend",
+  "type": "module",
+  "module": "src/index.ts",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "clean": "rm -rf dist",
+    "build:types": "tsc --skipLibCheck --declaration --emitDeclarationOnly src/index.ts --outDir ./dist",
+    "build": "bun run clean && npm run build:types && bun build src/index.ts --outdir=dist"
+  },
+  "dependencies": {
+    "hono": "^4.11.9"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
